@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TZIN LOJA OFICIAL</title>
+    
+    <style>
+        /* Reset e Configuração do Fundo */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto; /* Permite rolar a tela livremente */
+            background-color: #030b1e; 
+            background-image: linear-gradient (180deg, #030b1e 0%, #051937 100%);
+        }
+
+        /* Canvas do Fundo Animado (Hacker Matrix) */
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Container Principal do Conteúdo */
+        .conteudo {
+            position: relative;
+            z-index: 10;
+            margin: 110px auto 50px auto; /* Espaço pro menu superior */
+            text-align: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #ffffff !important;
+            width: 90%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Espaço perfeito entre os blocos */
+        }
+
+        /* Títulos */
+        .conteudo h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            letter-spacing: 3px;
+            color: #00FF00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.6);
+            font-weight: 900;
+        }
+
+        .conteudo h2 {
+            font-size: 1.6rem;
+            margin: 5px 0;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .conteudo p {
+            font-size: 1.1rem;
+            margin: 0;
+            line-height: 1.5;
+            color: #b0c4de;
+        }
+
+        /* Cards dos Produtos (O toque especial!) */
+        .produto-card {
+            background: rgba(5, 25, 55, 0.65);
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(4px);
+            transition: transform 0.3s, border 0.3s;
+        }
+
+        .produto-title {
+            font-size: 1.3rem !important;
+            color: #00FF00 !important;
+            font-weight: bold;
+            margin-bottom: 12px !important;
+            letter-spacing: 1px;
+        }
+
+        /* Configuração dos Vídeos */
+        .video-produto {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            display: block;
+            margin: 10px auto 0 auto;
+            border-radius: 8px;
+            border: 2px solid #00FF00;
+            box-shadow: 0px 4px 20px rgba(0, 255, 0, 0.25);
+            background-color: #000;
+        }
+
+        /* Menu Superior Fixo */
+        .menu-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            display: inline-block;
+        }
+
+        .botao-menu {
+            background-color: #00FF00;
+            color: #051937;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 255, 0, 0.4);
+            font-family: Arial, sans-serif;
+            transition: 0.2s;
+        }
+
+        .botao-menu:active {
+            transform: scale(0.95);
+        }
+
+        .menu-opcoes {
+            display: none;
+            position: absolute;
+            background-color: #051937;
+            border: 1px solid #00FF00;
+            min-width: 160px;
+            border-radius: 6px;
+            margin-top: 5px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .menu-opcoes a {
+            color: #ffffff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-family: Arial, sans-serif;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.1);
+        }
+
+        .menu-opcoes a:last-child {
+            border-bottom: none;
+        }
+
+        .menu-opcoes a:hover {
+            background-color: rgba(0, 255, 0, 0.2);
+            color: #00FF00;
+        }
+
+        .menu-container:hover .menu-opcoes {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <button class="botao-menu">Menu ☰</button>
+        <div class="menu-opcoes">
+            <a href="https://wa.me/258878338628" target="_blank">Contactos</a>
+            <a href="#ajuda">Ajuda</a>
+        </div>
+    </div>
+
+    <canvas id="pixelCanvas"></canvas>
+
+    <div class="conteudo">
+        <div>
+            <h1>TZIN ACC</h1>
+            <p style="margin-top: 8px;">VOCÊ QUE PRECISA DE PRODUTOS DE FREE FIRE ESTÁ NO LUGAR CERTO</p>
+        </div>
+        
+        <div>
+            <h2>QUER XITS?</h2>
+            <p>TEMOS OS MELHORES VÍDEOS DEMONSTRATIVOS ABAIXO:</p>
+        </div>
+
+        
+        <div class="produto-card">
+            <p class="produto-title">1_MOD MENU</p>
+            <video src="VID_20260522_191113.mp4" controls preload="auto" class="video-produto"></video>
+        </div>
+        
+        <div class="produto-card">
+            <p class="produto-title">2_TEXTURES</p>
+            <video src="Screenrecorder-2026-05-20-21-47-02-217.mp4" controls preload="auto" class="video-produto"></video>
+        </div>
+        
+        <div class="produto-card">
+            <p class="produto-title">3_UNLOCK ALL</p>
+            <video src="unlock.mp4" controls preload="auto" class="video-produto"></video>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('pixelCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const pixelsArray = [];
+        const numeroDePixels = 80; // Quantidade balanceada para não dar lag no celular
+
+        class Pixel {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.tamanho = Math.random() * 3 + 1.5;
+                this.velocidadeY = Math.random() * 1.2 + 0.4;
+                // Tons de verde variados para dar profundidade
+                this.cor = Math.random() > 0.5 ? '#00FF00' : '#00aa00'; 
+            }
+            update() {
+                this.y += this.velocidadeY;
+                if (this.y > canvas.height) {
+                    this.y = 0;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.cor;
+                ctx.fillRect(this.x, this.y, this.tamanho, this.tamanho);
+            }
+        }
+
+        function iniciar() {
+            for (let i = 0; i < numeroDePixels; i++) {
+                pixelsArray.push(new Pixel());
+            }
+        }
+
+        function animar() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < pixelsArray.length; i++) {
+                pixelsArray[i].update();
+                pixelsArray[i].draw();
+            }
+            requestAnimationFrame(animar);
+        }
+
+        iniciar();
+        animar();
+
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+</html>
